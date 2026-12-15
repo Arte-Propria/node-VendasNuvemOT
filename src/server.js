@@ -5,6 +5,7 @@ import compression from "compression"
 import router from "./routes/router.js"
 import shopeeGatewayRouter from "./routes/shopeeGatewayRouter.js"
 import { config } from "./config/env.js"
+import { useShopeeApp } from "./services/shopeeGateway/app.js"
 
 dotenv.config()
 
@@ -26,7 +27,9 @@ app.use(compression())
 // Gateway da Shopee para o 3print (IP de saída fixo). Tem autenticação e
 // parser JSON próprios — por isso vem ANTES do parser global: com limite de
 // 100 kb, ele recusaria o XML da NF-e antes de a rota ser alcançada.
-app.use("/gateway/shopee", shopeeGatewayRouter)
+app.use("/gateway/shopee", useShopeeApp("house"), shopeeGatewayRouter)
+// Mesmo gateway, app da Shopee dos lojistas do portal (SHOPEE_SELLERS_*).
+app.use("/gateway/shopee-sellers", useShopeeApp("sellers"), shopeeGatewayRouter)
 
 app.use(express.json())
 

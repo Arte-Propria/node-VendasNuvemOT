@@ -1,4 +1,4 @@
-import { config } from "../../config/env.js"
+import { currentApp } from "./app.js"
 import { callPublic, partnerId, signPublic } from "./client.js"
 
 /**
@@ -40,5 +40,5 @@ export const authorizeUrl = ({ redirect }) => {
 		redirect
 	})
 
-	return `${config.shopeeGateway.host}${AUTH_PARTNER_PATH}?${search.toString()}`
+	return `${currentApp().host}${AUTH_PARTNER_PATH}?${search.toString()}`
 }

@@ -62,6 +62,14 @@ export const config = {
 		whoamiUpstream:
       process.env.WHOAMI_UPSTREAM || "https://checkip.amazonaws.com"
 	},
+	// App da Shopee dos LOJISTAS do portal (/gateway/shopee-sellers). Separado
+	// do app da casa acima: uma revisão ou bloqueio dele não para as lojas da
+	// casa. Timeout e X-Gateway-Key são os mesmos do shopeeGateway.
+	shopeeSellersGateway: {
+		partnerId: process.env.SHOPEE_SELLERS_PARTNER_ID,
+		partnerKey: process.env.SHOPEE_SELLERS_PARTNER_KEY,
+		host: process.env.SHOPEE_SELLERS_HOST || "https://partner.shopeemobile.com"
+	},
 	sheinClientId: process.env.SHEIN_APP_ID,
 	sheinClientSecret: process.env.SHEIN_SECRET_KEY,
 	sheinRedirectUri: process.env.SHEIN_REDIRECT_URI,
