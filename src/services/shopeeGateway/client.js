@@ -1,6 +1,7 @@
 import axios from "axios"
 import { createHmac } from "crypto"
 import { config } from "../../config/env.js"
+import { currentApp, currentAppName } from "./app.js"
 
 /**
  * Cliente da Shopee OpenAPI v2 do app da 3print.
@@ -35,13 +36,15 @@ const ENVELOPE_FIELDS = ["error", "message", "request_id", "warning"]
 
 export class GatewayNotConfigured extends Error {
 	constructor() {
-		super("SHOPEE_3PRINT_PARTNER_ID / SHOPEE_3PRINT_PARTNER_KEY não configurados")
+		super(currentAppName() === "sellers"
+			? "SHOPEE_SELLERS_PARTNER_ID / SHOPEE_SELLERS_PARTNER_KEY não configurados"
+			: "SHOPEE_3PRINT_PARTNER_ID / SHOPEE_3PRINT_PARTNER_KEY não configurados")
 		this.name = "GatewayNotConfigured"
 	}
 }
 
 const credentials = () => {
-	const { partnerId, partnerKey } = config.shopeeGateway
+	const { partnerId, partnerKey } = currentApp()
 
 	if (!partnerId || !partnerKey) {
 		throw new GatewayNotConfigured()
@@ -165,7 +168,8 @@ const classifyFile = (response) => {
 const request = async ({
 	method, path, params, body, binary = false
 }) => {
-	const { host, timeoutMs } = config.shopeeGateway
+	const { timeoutMs } = config.shopeeGateway
+	const { host } = currentApp()
 
 	try {
 		const response = await axios({
